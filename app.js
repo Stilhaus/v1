@@ -1,0 +1,430 @@
+const products = [
+  {
+    name: "Aster Tailored Blazer",
+    price: "$188",
+    meta: "Wool blend / Sand",
+    image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=900&q=82",
+  },
+  {
+    name: "Linea Silk Shirt",
+    price: "$126",
+    meta: "Silk satin / Ivory",
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=82",
+  },
+  {
+    name: "Milan Pleated Trouser",
+    price: "$142",
+    meta: "Relaxed fit / Charcoal",
+    image: "https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=900&q=82",
+  },
+  {
+    name: "Noir Knit Dress",
+    price: "$164",
+    meta: "Rib knit / Black",
+    image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=82",
+  },
+];
+
+const categories = [
+  {
+    title: "New Season",
+    text: "Soft tailoring and modern layers",
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=82",
+  },
+  {
+    title: "Workwear",
+    text: "Clean shapes for daily polish",
+    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=82",
+  },
+  {
+    title: "Evening",
+    text: "Quiet statement pieces",
+    image: "https://images.unsplash.com/photo-1506629905607-d9c297d8e5f4?auto=format&fit=crop&w=900&q=82",
+  },
+  {
+    title: "Accessories",
+    text: "Finishing touches with restraint",
+    image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=82",
+  },
+];
+
+const icons = {
+  truck: '<svg class="mini-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>',
+  return: '<svg class="mini-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/></svg>',
+  shield: '<svg class="mini-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 5 3 8 7 9 4-1 7-4 7-9V6l-7-3Z"/></svg>',
+};
+
+const app = document.querySelector("#app");
+
+function productCards() {
+  return products
+    .map(
+      (product, index) => `
+        <article class="product-card">
+          <a href="#product">
+            <div class="product-image"><img src="${product.image}" alt="${product.name}" /></div>
+            <div class="product-info">
+              <span class="product-index">${String(index + 1).padStart(2, "0")}</span>
+              <div class="product-title-row">
+                <span>${product.name}</span>
+                <span class="product-price">${product.price}</span>
+              </div>
+              <span class="product-meta">${product.meta}</span>
+            </div>
+          </a>
+        </article>
+      `
+    )
+    .join("");
+}
+
+function homePage() {
+  return `
+    <section class="page">
+      <div class="inner">
+        <section class="brand-hero">
+          <div class="hero-word" aria-hidden="true">Stilhaus</div>
+          <div class="brand-hero-copy">
+            <span class="eyebrow">Atelier wardrobe / SS26</span>
+            <h1>Quiet luxury, cut for real life.</h1>
+            <p class="lead">Stilhaus edits modern fashion into fewer, better choices: refined tailoring, fluid layers, and pieces that feel intentional from morning to evening.</p>
+            <div class="hero-cta-row">
+              <a class="primary-button" href="#shop">Shop the edit</a>
+              <a class="text-link" href="#product">View signature blazer</a>
+            </div>
+          </div>
+          <div class="brand-hero-image">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=84" alt="Model wearing premium contemporary fashion" />
+          </div>
+          <aside class="brand-hero-panel">
+            <span class="eyebrow">Search the house</span>
+            <form class="search-shell" role="search">
+              <input type="search" placeholder="Search dresses, shirts, bags..." aria-label="Search products" />
+              <button type="submit">Go</button>
+            </form>
+            <div class="micro-menu">
+              <a href="#shop">Tailoring</a>
+              <a href="#shop">Silk</a>
+              <a href="#shop">Evening</a>
+              <a href="#shop">Objects</a>
+            </div>
+          </aside>
+        </section>
+
+        <div class="brand-strip" aria-label="Brand promises">
+          <span>Limited capsule drops</span>
+          <span>Natural fabric focus</span>
+          <span>Secure checkout ready</span>
+          <span>Designed for repeat shopping</span>
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Departments</h2>
+            <p>A sharper way to browse: category doors that feel curated by a house, not generated by a template.</p>
+          </div>
+          <div class="department-grid">
+            ${categories
+              .map(
+                (category, index) => `
+                  <a class="department-card" href="#shop">
+                    <span>${String(index + 1).padStart(2, "0")}</span>
+                    <img src="${category.image}" alt="${category.title} fashion category" />
+                    <div><strong>${category.title}</strong><small>${category.text}</small></div>
+                  </a>
+                `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>House Selects</h2>
+            <a class="secondary-button" href="#shop">View all</a>
+          </div>
+          <div class="product-grid">${productCards()}</div>
+        </section>
+
+        <section class="section">
+          <div class="lookbook">
+            <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1100&q=82" alt="Rack of refined neutral fashion pieces" />
+            <div class="lookbook-copy">
+              <span class="eyebrow">Stilhaus private label</span>
+              <h2>The uniform, softened.</h2>
+              <p>Neutral tailoring, gentle structure, and breathable fabrics designed for daily movement. The composition is intentionally sparse so the clothes carry the brand.</p>
+              <a class="text-link" href="#shop">Explore the capsule</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  `;
+}
+
+function shopPage() {
+  return `
+    <section class="page">
+      <div class="inner">
+        <div class="collection-masthead">
+          <span class="eyebrow">Collection index</span>
+          <h1>Wardrobe, edited.</h1>
+          <p>Browse the current Stilhaus capsule by mood, fabric, and silhouette.</p>
+        </div>
+      </div>
+      <div class="inner shop-layout">
+        <aside class="filter-panel info-panel">
+          <span class="eyebrow">Browse</span>
+          <h2>Collection</h2>
+          <div class="filter-list">
+            <a class="chip" href="#shop">New arrivals <span>42</span></a>
+            <a class="chip" href="#shop">Tailoring <span>18</span></a>
+            <a class="chip" href="#shop">Dresses <span>24</span></a>
+            <a class="chip" href="#shop">Accessories <span>15</span></a>
+          </div>
+        </aside>
+        <section>
+          <div class="section-head">
+            <h2>All Products</h2>
+            <select aria-label="Sort products">
+              <option>Sort by featured</option>
+              <option>Newest</option>
+              <option>Price: low to high</option>
+            </select>
+          </div>
+          <div class="product-grid">${productCards()}${productCards()}</div>
+        </section>
+      </div>
+    </section>
+  `;
+}
+
+function productPage() {
+  return `
+    <section class="page">
+      <div class="inner product-detail">
+        <div class="product-gallery">
+          <div class="thumbs">
+            <img src="${products[0].image}" alt="Aster blazer front" />
+            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=82" alt="Aster blazer detail" />
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=82" alt="Aster blazer styled" />
+          </div>
+          <img class="main-product-image" src="${products[0].image}" alt="Aster tailored blazer" />
+        </div>
+        <article class="detail-copy">
+          <span class="eyebrow">Signature tailoring</span>
+          <h1>Aster Tailored Blazer</h1>
+          <p class="lead">A softly structured blazer with a clean shoulder, natural drape, and a sand-toned wool blend that works across seasons.</p>
+          <h2>$188</h2>
+          <div>
+            <p class="fine">Color</p>
+            <div class="swatches">
+              <span class="swatch" style="background:#c8ad91"></span>
+              <span class="swatch" style="background:#1d1c1a"></span>
+              <span class="swatch" style="background:#7d8273"></span>
+            </div>
+          </div>
+          <div>
+            <p class="fine">Size</p>
+            <div class="sizes">
+              <button class="size-button">XS</button><button class="size-button">S</button><button class="size-button">M</button><button class="size-button">L</button><button class="size-button">XL</button>
+            </div>
+          </div>
+          <div class="actions-row">
+            <a class="primary-button" href="#cart">Add to cart</a>
+            <a class="secondary-button" href="#checkout">Buy now</a>
+          </div>
+          <div class="info-panel">
+            <p>${icons.truck} Free delivery over $120</p>
+            <p>${icons.return} 14 day easy returns</p>
+            <p>${icons.shield} Secure checkout ready</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  `;
+}
+
+function loginPage() {
+  return `
+    <section class="page">
+      <div class="inner form-grid">
+        <section class="form-panel">
+          <div class="auth-tabs"><button class="active">Login</button><button>Register</button></div>
+          <div class="form-fields">
+            <div class="field"><label>Email</label><input type="email" placeholder="you@example.com" /></div>
+            <div class="field"><label>Password</label><input type="password" placeholder="Password" /></div>
+            <button class="primary-button">Continue</button>
+            <p class="fine">New users can switch to register when account logic is connected.</p>
+          </div>
+        </section>
+        <aside class="summary-panel">
+          <span class="eyebrow">Member styling</span>
+          <h2>Save your sizes, addresses, orders, and wishlists.</h2>
+          <p class="lead">A calm customer account area for faster repeat shopping.</p>
+        </aside>
+      </div>
+    </section>
+  `;
+}
+
+function cartPage() {
+  return `
+    <section class="page">
+      <div class="inner checkout-grid">
+        <section>
+          <div class="section-head"><h2>Your Bag</h2><p>Two premium staples ready for checkout.</p></div>
+          <div class="cart-list">
+            ${products.slice(0, 2).map((p) => `
+              <article class="cart-item">
+                <img src="${p.image}" alt="${p.name}" />
+                <div>
+                  <strong>${p.name}</strong>
+                  <p class="product-meta">${p.meta}</p>
+                  <div class="quantity"><span>-</span><strong>1</strong><span>+</span></div>
+                </div>
+                <strong class="product-price">${p.price}</strong>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+        ${summaryPanel("Checkout", "#checkout")}
+      </div>
+    </section>
+  `;
+}
+
+function summaryPanel(buttonText, href) {
+  return `
+    <aside class="summary-panel">
+      <h2>Order Summary</h2>
+      <div class="summary-lines">
+        <div><span>Subtotal</span><strong>$314</strong></div>
+        <div><span>Shipping</span><strong>Free</strong></div>
+        <div><span>Estimated tax</span><strong>$24</strong></div>
+        <div class="summary-total"><span>Total</span><strong>$338</strong></div>
+      </div>
+      <a class="primary-button" href="${href}">${buttonText}</a>
+    </aside>
+  `;
+}
+
+function checkoutPage() {
+  return `
+    <section class="page">
+      <div class="inner checkout-grid">
+        <section class="form-panel">
+          <span class="eyebrow">Secure checkout</span>
+          <h2>Delivery & Payment</h2>
+          <div class="form-fields">
+            <div class="split">
+              <div class="field"><label>First name</label><input placeholder="Ava" /></div>
+              <div class="field"><label>Last name</label><input placeholder="Morgan" /></div>
+            </div>
+            <div class="field"><label>Address</label><input placeholder="Street, apartment, city" /></div>
+            <div class="split">
+              <div class="field"><label>Country</label><select><option>United States</option><option>India</option><option>United Kingdom</option></select></div>
+              <div class="field"><label>Postal code</label><input placeholder="10001" /></div>
+            </div>
+            <div class="payment-method"><span class="payment-dot"></span><strong>Card payment</strong><span class="fine">Visa, Mastercard, Amex</span></div>
+            <div class="field"><label>Card number</label><input placeholder="4242 4242 4242 4242" /></div>
+            <div class="split">
+              <div class="field"><label>Expiry</label><input placeholder="08 / 28" /></div>
+              <div class="field"><label>CVC</label><input placeholder="123" /></div>
+            </div>
+            <button class="primary-button">Pay $338</button>
+          </div>
+        </section>
+        ${summaryPanel("Place order", "#payment")}
+      </div>
+    </section>
+  `;
+}
+
+function paymentPage() {
+  return `
+    <section class="page">
+      <div class="inner form-grid">
+        <section class="form-panel">
+          <span class="eyebrow">Payment</span>
+          <h2>Payment Ready</h2>
+          <p class="lead">This page is prepared for gateway integration later. The visual state shows a clean review moment before final confirmation.</p>
+          <div class="order-list">
+            <div class="order-row"><strong>Card ending 4242</strong><span>Primary</span></div>
+            <div class="order-row"><strong>Billing address</strong><span>New York, NY</span></div>
+            <div class="order-row"><strong>Delivery estimate</strong><span>3-5 days</span></div>
+          </div>
+          <a class="primary-button" href="#profile">Confirm payment</a>
+        </section>
+        ${summaryPanel("Return to checkout", "#checkout")}
+      </div>
+    </section>
+  `;
+}
+
+function profilePage() {
+  return `
+    <section class="page">
+      <div class="inner profile-layout">
+        <section>
+          <div class="section-head"><h2>Profile</h2><p>Customer details, recent orders, and saved preferences.</p></div>
+          <div class="product-grid">
+            <article class="profile-block">
+              <div class="profile-card-top"><span class="avatar">A</span><div><strong>Ava Morgan</strong><br /><span>Stilhaus member</span></div></div>
+            </article>
+            <article class="profile-block"><strong>Saved size</strong><span>Blazers M / Trousers 30</span></article>
+            <article class="profile-block"><strong>Wishlist</strong><span>6 saved pieces</span></article>
+            <article class="profile-block"><strong>Address</strong><span>New York, NY</span></article>
+          </div>
+          <section class="section">
+            <div class="section-head"><h2>Recent Orders</h2></div>
+            <div class="order-list">
+              <div class="order-row"><strong>#STH-1042</strong><span>Delivered / $188</span></div>
+              <div class="order-row"><strong>#STH-1038</strong><span>In transit / $126</span></div>
+            </div>
+          </section>
+        </section>
+        <aside class="form-panel">
+          <span class="eyebrow">Account</span>
+          <div class="form-fields">
+            <a class="chip" href="#cart">Shopping bag <span>2</span></a>
+            <a class="chip" href="#checkout">Checkout <span>Open</span></a>
+            <a class="chip" href="#login">Login settings <span>Edit</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  `;
+}
+
+const routes = {
+  home: homePage,
+  shop: shopPage,
+  product: productPage,
+  login: loginPage,
+  cart: cartPage,
+  checkout: checkoutPage,
+  payment: paymentPage,
+  profile: profilePage,
+};
+
+function render() {
+  const route = window.location.hash.replace("#", "") || "home";
+  const page = routes[route] ? route : "home";
+  app.innerHTML = routes[page]();
+  document.querySelectorAll("[data-tab], .desktop-nav a").forEach((link) => {
+    const target = link.getAttribute("href")?.replace("#", "") || link.dataset.tab;
+    link.classList.toggle("active", target === page || (page === "product" && target === "shop"));
+  });
+  app.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+window.addEventListener("hashchange", render);
+app.addEventListener("submit", (event) => {
+  if (event.target.matches(".search-shell")) {
+    event.preventDefault();
+    window.location.hash = "shop";
+  }
+});
+render();
